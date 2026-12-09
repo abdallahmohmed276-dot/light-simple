@@ -2,7 +2,11 @@
 
 RC timer with relay switching, modelled in MATLAB/Simulink: a pulse input charges an RC network and a relay turns the light on once the sensor voltage crosses 0.4.
 
-![RC timer and relay switching block diagram](light-simple-block-diagram.png)
+![Light Simple model open in Simulink](light-simple-model.jpg)
+
+![The light_simple.m script](light-simple-script.jpg)
+
+*`light_simple.m`, the script that rebuilds the model and runs the simulation.*
 
 ## Overview
 
@@ -54,10 +58,11 @@ The RC output rises as 1 - exp(-t/2) and crosses 0.4 at about t = 1.02 s, which 
 | --- | --- |
 | `light_simple.slx` | Simulink model |
 | `light_simple.m` | Script that rebuilds the model and runs the simulation |
-| `light-simple-block-diagram.png` | Block diagram of the model |
+| `light-simple-model.jpg` | Model open in Simulink |
+| `light-simple-script.jpg` | The light_simple.m script |
 | `light-simple-response.png` | Response figure |
 
-GitHub cannot preview Simulink files, which is why the block diagram is included as an image.
+GitHub cannot preview Simulink files, which is why a screenshot of the model is included above.
 
 ## How to run
 
@@ -66,3 +71,4 @@ Requires MATLAB with Simulink (base Simulink only, no extra toolboxes).
 **Option 1, open the model:** open `light_simple.slx` in Simulink and press Run. The scope shows the drive signal and the switched light state.
 
 **Option 2, rebuild from script:** put the folder on the MATLAB path and run `light_simple.m`. The script creates the model from scratch, saves it, simulates for 30 s and opens the scope. Note that it deletes and recreates `light_simple.slx` as part of the build.
+
